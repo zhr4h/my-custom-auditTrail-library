@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audit Trail & Activity Logging Library — Presentation & Live Dashboard</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">AT</div>
+        <div>
+          <div class="brand-title">Audit Trail &amp; Activity Logging Library</div>
+          <div class="brand-sub">Multi-System Laravel Package • Hybrid Centralized DB / REST API • Live Presentation UI</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btn-presentation-mode" title="Toggle step-by-step presenter guide">
+          Presenter Guide
+        </button>
+        <button class="btn btn-outline" id="btn-reset-demo" title="Reset sample SQLite database">
+          Reset Demo Data
+        </button>
+        <span class="live-badge"><span class="pulse-dot"></span> SQLite Centralized DB Live</span>
+      </div>
+    </header>
+
+    <!-- Presenter Guide Banner (collapsible) -->
+    <section id="presenter-banner" class="presenter-banner hidden">
+      <div class="presenter-inner">
+        <div>
+          <strong>Panduan Pembentangan (Presentation Flow):</strong>
+          <ol class="presenter-steps">
+            <li><button class="step-link" data-nav="architecture">1. Seni Bina Sistem (Whiteboard Flow)</button></li>
+            <li><button class="step-link" data-nav="features">2. Demo 11 Fungsi Utama (Interactive Lab)</button></li>
+            <li><button class="step-link" data-nav="viewer">3. Audit Viewer, Search &amp; Export</button></li>
+            <li><button class="step-link" data-nav="multisystem">4. Simulasi Multi-Sistem (Hybrid DB/API)</button></li>
+          </ol>
+        </div>
+        <button class="btn btn-sm btn-ghost" id="btn-close-presenter">Close</button>
+      </div>
+    </section>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Main sections">
+      <button class="nav-tab active" data-tab="architecture">
+        <span class="tab-num">01</span> Architecture &amp; Overview
+      </button>
+      <button class="nav-tab" data-tab="features">
+        <span class="tab-num">02</span> 11 Core Features Lab
+      </button>
+      <button class="nav-tab" data-tab="viewer">
+        <span class="tab-num">03</span> Audit Viewer, Filter &amp; Export
+      </button>
+      <button class="nav-tab" data-tab="multisystem">
+        <span class="tab-num">04</span> Multi-System Hybrid Ingest
+      </button>
+    </nav>
+
+    <main class="main-content">
+      <!-- TAB 1: ARCHITECTURE & OVERVIEW -->
+      <section id="tab-architecture" class="tab-panel active">
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Centralized Logs</div>
+            <div class="kpi-value" id="stat-total">0</div>
+            <div class="kpi-hint">Semua rekod merentas sistem</div>
+          </div>
+          <div class="kpi-card kpi-indigo">
+            <div class="kpi-label">Audit Trail (CRUD)</div>
+            <div class="kpi-value" id="stat-audit">0</div>
+            <div class="kpi-hint">Auto Insert, Update, Delete</div>
+          </div>
+          <div class="kpi-card kpi-emerald">
+            <div class="kpi-label">Activity Logging</div>
+            <div class="kpi-value" id="stat-activity">0</div>
+            <div class="kpi-hint">Manual Audit melalui service</div>
+          </div>
+          <div class="kpi-card kpi-amber">
+            <div class="kpi-label">Transaction History</div>
+            <div class="kpi-value" id="stat-transaction">0</div>
+            <div class="kpi-hint">Perubahan status transaksi</div>
+          </div>
+          <div class="kpi-card kpi-rose">
+            <div class="kpi-label">Error Logging</div>
+            <div class="kpi-value" id="stat-error">0</div>
+            <div class="kpi-hint">Exception &amp; stack trace</div>
+          </div>
+        </div>
+
+        <!-- Whiteboard Architecture Diagram -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>System Architecture Flow (Seni Bina Library)</h2>
+              <p class="muted">Rekaan berpandukan pelan papan putih: sokongan Multi-Sistem / Modul Laravel ke Pangkalan Data Berpusat melalui mod Hibrid.</p>
+            </div>
+            <button class="btn btn-sm btn-primary" data-jump="features">Explore All 11 Features &rarr;</button>
+          </div>
+
+          <div class="arch-flow">
+            <!-- Layer 1 -->
+            <div class="arch-layer">
+              <div class="arch-layer-title">1. Application / Laravel Modules (Multi-Sistem)</div>
+              <div class="arch-boxes four-col">
+                <div class="arch-node node-client">
+                  <strong>HRMS</strong>
+                  <span>Staff &amp; Payroll Module</span>
+                </div>
+                <div class="arch-node node-client">
+                  <strong>E_PROCUREMENT</strong>
+                  <span>Tender &amp; PO Module</span>
+                </div>
+                <div class="arch-node node-client">
+                  <strong>BILLING_PORTAL</strong>
+                  <span>Invoice &amp; FPX Gateway</span>
+                </div>
+                <div class="arch-node node-client">
+                  <strong>STUDENT_PORTAL</strong>
+                  <span>Registration Module</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="arch-arrow">&#8595; <span>Trait (Auditable) • Service Facade • Middleware • Exception Listener</span></div>
+
+            <!-- Layer 2 -->
+            <div class="arch-layer arch-library-box">
+              <div class="arch-layer-title">2. Audit Trail Library (4 Modul Teras + Tagging + Data Masking)</div>
+              <div class="arch-boxes four-col">
+                <div class="arch-node node-core clickable-pillar" data-feature="auto-audit">
+                  <div class="badge badge-indigo">Audit Trail</div>
+                  <strong>Auto &amp; Change Tracking</strong>
+                  <span>Rekod Insert / Update / Delete + Tagging</span>
+                </div>
+                <div class="arch-node node-core clickable-pillar" data-feature="manual-audit">
+                  <div class="badge badge-emerald">Activity Logging</div>
+                  <strong>Manual Audit Service</strong>
+                  <span>Aktiviti pengguna &amp; sistem + Tagging</span>
+                </div>
+                <div class="arch-node node-core clickable-pillar" data-feature="transaction-tracking">
+                  <div class="badge badge-amber">Transaction History</div>
+                  <strong>Status Transitions</strong>
+                  <span>Pending &rarr; Approved + Tagging</span>
+                </div>
+                <div class="arch-node node-core clickable-pillar" data-feature="exception-tracking">
+                  <div class="badge badge-rose">Error Logging</div>
+                  <strong>Exception Tracking</strong>
+                  <span>Throwable, stack trace &amp; request context</span>
+                </div>
+              </div>
+              <div class="arch-crossbar">
+                <span><strong>Cross-Cutting Engine:</strong></span>
+                <span class="chip">User Tracking</span>
+                <span class="chip">Request Tracking (IP, URL, Browser, Request ID)</span>
+                <span class="chip">Data Masking (PII &amp; Secrets)</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow">&#8595; <span>Hybrid Transport: Direct Centralized DB &bull; REST API Ingestion &bull; Async Queue</span></div>
+
+            <!-- Layer 3 -->
+            <div class="arch-layer">
+              <div class="arch-layer-title">3. Centralized Database</div>
+              <div class="arch-node node-db">
+                <strong>Centralized <code>audit_logs</code> Store</strong>
+                <span>Skema seragam menyimpan log dari semua sistem &amp; modul dalam satu pusat kawalan.</span>
+              </div>
+            </div>
+
+            <div class="arch-arrow">&#8595; <span>Query Engine &amp; Exporter</span></div>
+
+            <!-- Layer 4 -->
+            <div class="arch-layer">
+              <div class="arch-layer-title">4. Audit Dashboard / Reporting</div>
+              <div class="arch-boxes three-col">
+                <div class="arch-node node-ui clickable-pillar" data-feature="audit-viewer">
+                  <strong>Audit Viewer</strong>
+                  <span>Paparan sejarah perubahan (Old vs New)</span>
+                </div>
+                <div class="arch-node node-ui clickable-pillar" data-feature="search-filter">
+                  <strong>Search &amp; Filter</strong>
+                  <span>Carian pengguna, modul, tag &amp; tarikh</span>
+                </div>
+                <div class="arch-node node-ui clickable-pillar" data-feature="export">
+                  <strong>Export Reports</strong>
+                  <span>Muat turun laporan CSV &amp; JSON</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breakdown + Recent Feed -->
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Logs by Connected System (Multi-Sistem)</h3>
+            </div>
+            <div id="system-breakdown" class="breakdown-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Transport Mode Distribution (Hybrid)</h3>
+            </div>
+            <div id="transport-breakdown" class="breakdown-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: 11 CORE FEATURES LAB -->
+      <section id="tab-features" class="tab-panel">
+        <div class="features-layout">
+          <aside class="feature-sidebar card">
+            <div class="sidebar-title">4. Fungsi Utama Library (11 Features)</div>
+            <div id="feature-nav-list" class="feature-nav-list"></div>
+          </aside>
+
+          <div class="feature-detail card" id="feature-detail-panel">
+            <!-- Dynamically rendered by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AUDIT VIEWER, SEARCH & EXPORT -->
+      <section id="tab-viewer" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2>Audit Viewer, Search &amp; Filter, and Export</h2>
+              <p class="muted">Paparan sejarah perubahan berpusat. Klik mana-mana rekod untuk melihat perbandingan Old Value vs New Value &amp; metadata.</p>
+            </div>
+            <div class="export-buttons">
+              <button class="btn btn-outline" id="btn-export-csv">Export CSV</button>
+              <button class="btn btn-primary" id="btn-export-json">Export JSON</button>
+            </div>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <form id="filter-form" class="filter-bar">
+            <input type="text" id="f-search" placeholder="Search keyword, module, model, ref, request ID..." />
+            <select id="f-system">
+              <option value="">All Systems</option>
+              <option value="HRMS">HRMS</option>
+              <option value="E_PROCUREMENT">E_PROCUREMENT</option>
+              <option value="BILLING_PORTAL">BILLING_PORTAL</option>
+              <option value="STUDENT_PORTAL">STUDENT_PORTAL</option>
+              <option value="CORE_APP">CORE_APP</option>
+            </select>
+            <select id="f-category">
+              <option value="">All Categories</option>
+              <option value="audit_trail">Audit Trail</option>
+              <option value="activity_log">Activity Logging</option>
+              <option value="transaction_history">Transaction History</option>
+              <option value="error_log">Error Logging</option>
+            </select>
+            <input type="text" id="f-user" placeholder="User name / ID..." />
+            <input type="text" id="f-tag" placeholder="Tag (e.g. payment)" />
+            <input type="date" id="f-date-from" title="Date From" />
+            <input type="date" id="f-date-to" title="Date To" />
+            <button type="submit" class="btn btn-primary">Filter</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-filters">Clear</button>
+          </form>
+
+          <div class="table-meta">
+            <span id="viewer-count">Showing 0 records</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Timestamp (UTC)</th>
+                  <th>System / Module</th>
+                  <th>Category &amp; Event</th>
+                  <th>User Tracking</th>
+                  <th>Summary / Changes</th>
+                  <th>Request / Transport</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MULTI-SYSTEM HYBRID INGEST -->
+      <section id="tab-multisystem" class="tab-panel">
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Multi-System Hybrid Ingestion Simulator</h2>
+                <p class="muted">Simulasi bagaimana aplikasi Laravel berlainan menghantar log ke <code>POST /api/ingest</code> (HTTP API) atau terus ke Centralized Database.</p>
+              </div>
+            </div>
+
+            <form id="ingest-form" class="sim-form">
+              <div class="form-row">
+                <label>Source System (<code>system_code</code>)
+                  <select id="ing-system">
+                    <option value="HRMS">HRMS (Human Resource System)</option>
+                    <option value="E_PROCUREMENT">E_PROCUREMENT (Tender System)</option>
+                    <option value="BILLING_PORTAL">BILLING_PORTAL (Finance &amp; Billing)</option>
+                    <option value="STUDENT_PORTAL">STUDENT_PORTAL (Academic Portal)</option>
+                    <option value="INVENTORY_SYS">INVENTORY_SYS (Asset &amp; Store)</option>
+                  </select>
+                </label>
+                <label>Category
+                  <select id="ing-category">
+                    <option value="audit_trail">audit_trail</option>
+                    <option value="activity_log">activity_log</option>
+                    <option value="transaction_history">transaction_history</option>
+                    <option value="error_log">error_log</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>Module
+                  <input type="text" id="ing-module" value="PayrollRun" required />
+                </label>
+                <label>Event
+                  <input type="text" id="ing-event" value="salary_disbursed" required />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label>User Name
+                  <input type="text" id="ing-user" value="Nurul Aina (Finance Lead)" />
+                </label>
+                <label>Transport Mode
+                  <select id="ing-transport">
+                    <option value="api">HTTP REST API (/api/ingest)</option>
+                    <option value="hybrid_dual">Hybrid Dual-Write (API + DB)</option>
+                    <option value="hybrid_db_fallback">Hybrid DB Fallback</option>
+                    <option value="queue">Async Queue Worker</option>
+                  </select>
+                </label>
+              </div>
+
+              <label>Payload JSON (include sensitive fields like <code>ic_number</code>, <code>api_key</code>, <code>bank_account</code> to verify server-side Data Masking)
+                <textarea id="ing-payload" rows="7">{
+  "batch_id": "PAY-2026-11",
+  "staff_count": 42,
+  "ic_number": "910822-14-5678",
+  "bank_account": "701122334455",
+  "api_key": "live_secret_key_9911"
+}</textarea>
+              </label>
+
+              <button type="submit" class="btn btn-primary">Send Multi-System Audit Event</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Laravel Multi-System Configuration (<code>config/audit-trail.php</code>)</h3>
+            </div>
+            <pre class="code-block"><code>// System A (HRMS) .env
+AUDIT_SYSTEM_CODE=HRMS
+AUDIT_DRIVER=hybrid
+AUDIT_HYBRID_STRATEGY=api_with_db_fallback
+AUDIT_API_ENDPOINT=https://audit-central.internal/api/audit-trail/ingest
+AUDIT_DB_CONNECTION=audit_central
+
+// System B (BILLING_PORTAL) .env
+AUDIT_SYSTEM_CODE=BILLING_PORTAL
+AUDIT_DRIVER=queue
+AUDIT_QUEUE_NAME=audit-logs
+
+// Any Module Usage:
+AuditTrail::logActivity('PayrollRun', 'salary_disbursed', $payload, ['finance', 'monthly']);</code></pre>
+            <div id="ingest-result" class="result-box hidden"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Detail Modal / Drawer for Audit Viewer -->
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title">Audit Record Details</h3>
+          <div class="muted" id="modal-subtitle"></div>
+        </div>
+        <button class="btn btn-ghost" id="btn-close-modal">&times; Close</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>
